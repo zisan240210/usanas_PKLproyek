@@ -1,0 +1,40 @@
+FIX LOGIN HOSTINGER PUSKANAS
+============================
+
+Penyebab:
+Pada domain root Hostinger, auth.php lama menghasilkan cookie path:
+    //
+
+Seharusnya:
+    /
+
+Akibat path //:
+1. Username/password benar.
+2. login.php membuat session lalu redirect ke dashboard.php.
+3. Browser tidak mengirim cookie session ke /admin/dashboard.php.
+4. dashboard.php menganggap belum login.
+5. User dikembalikan ke login.php tanpa pesan error.
+
+FILE YANG DIUBAH
+----------------
+admin/auth.php
+admin/logout.php
+
+CARA UPDATE HOSTINGER
+---------------------
+1. Timpa admin/auth.php
+2. Timpa admin/logout.php
+3. Tidak perlu mengubah database.
+4. Tidak perlu mengubah .htaccess.
+5. Tidak perlu mengubah login.php.
+6. Hapus cookie domain / buka Incognito setelah update.
+7. Jika Hostinger Cache Manager aktif, lakukan Purge Cache.
+8. Buka /admin/login.php dan login kembali.
+
+Database pada project ini sudah memakai kolom:
+    password
+
+Login masih plaintext dan tidak memakai:
+    password_hash()
+    password_verify()
+    CSRF

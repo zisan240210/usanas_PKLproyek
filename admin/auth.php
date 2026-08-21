@@ -1,0 +1,306 @@
+<?php
+// Jangan cache halaman admin/login. Ini penting di shared hosting/CDN agar
+// redirect/login lama tidak disajikan kembali dari cache.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    // Gunakan nama session khusus agar tidak bentrok dengan aplikasi PHP lain
+    // yang mungkin memakai PHPSESSID pada domain yang sama.
+    session_name('PUSKANAS_ADMIN');
+
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_strict_mode', '1');
+
+    $isHttps =
+        (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+        || ((int) ($_SERVER['SERVER_PORT'] ?? 0) === 443)
+        || (
+            !empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
+            && strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0])) === 'https'
+        );
+
+    // Path '/' sengaja dipakai untuk lokal maupun hosting. Ini menghindari
+    // masalah path //, subfolder yang salah, dan redirect antarrute admin.
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+
+    if (!session_start()) {
+        http_response_code(500);
+        exit('Session admin gagal dimulai. Periksa konfigurasi PHP session pada hosting.');
+    }
+}
+
+require_once __DIR__ . '/../config/db.php';
+
+function e(?string $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
+
+function stmt_fetch_assoc(mysqli_stmt $stmt): ?array
+{
+    // Portable replacement for mysqli_stmt::get_result(), which can depend on
+    // mysqlnd on some shared-hosting PHP builds.
+    $meta = $stmt->result_metadata();
+    if (!$meta) {
+        return null;
+    }
+
+    $row = [];
+    $bind = [];
+    while ($field = $meta->fetch_field()) {
+        $row[$field->name] = null;
+        $bind[] = &$row[$field->name];
+    }
+
+    $stmt->bind_result(...$bind);
+    if (!$stmt->fetch()) {
+        return null;
+    }
+
+    // Copy values so later fetches cannot mutate references.
+    return array_map(static fn($value) => $value, $row);
+}
+
+function admin_logged_in(): bool
+{
+    return isset($_SESSION['admin_id']);
+}
+
+function refresh_admin_session(mysqli $db): bool
+{
+    if (!admin_logged_in()) {
+        return false;
+    }
+
+    $id = (int) $_SESSION['admin_id'];
+    $stmt = $db->prepare('SELECT id, username, role, is_active FROM admin_users WHERE id = ? LIMIT 1');
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $user = stmt_fetch_assoc($stmt);
+
+    if (!$user || (int) $user['is_active'] !== 1) {
+        $_SESSION = [];
+        session_destroy();
+        return false;
+    }
+
+    $_SESSION['admin_username'] = $user['username'];
+    $_SESSION['admin_role'] = $user['role'];
+    return true;
+}
+
+function require_login(): void
+{
+    global $koneksi;
+    if (!refresh_admin_session($koneksi)) {
+        header('Location: login.php');
+        exit;
+    }
+}
+
+function is_superadmin(): bool
+{
+    return ($_SESSION['admin_role'] ?? '') === 'superadmin';
+}
+
+function require_superadmin(): void
+{
+    if (is_superadmin()) {
+        return;
+    }
+    flash('error', 'Menu ini hanya dapat diakses oleh superadmin.');
+    header('Location: dashboard.php');
+    exit;
+}
+
+function flash(string $type, string $message): void
+{
+    $_SESSION['flash_' . $type] = $message;
+}
+
+function pull_flash(string $type): ?string
+{
+    $key = 'flash_' . $type;
+    if (!isset($_SESSION[$key])) {
+        return null;
+    }
+    $message = (string) $_SESSION[$key];
+    unset($_SESSION[$key]);
+    return $message;
+}
+
+function slugify(string $text): string
+{
+    $text = strtolower(trim($text));
+    $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
+    return trim($text, '-');
+}
+
+function bind_and_execute(mysqli_stmt $stmt, array $values): void
+{
+    if ($values) {
+        $types = '';
+        $refs = [];
+        foreach ($values as $key => $value) {
+            if (is_int($value)) {
+                $types .= 'i';
+            } elseif (is_float($value)) {
+                $types .= 'd';
+            } else {
+                $types .= 's';
+            }
+            $refs[$key] = $value;
+        }
+        $params = [$types];
+        foreach ($refs as $key => &$value) {
+            $params[] = &$value;
+        }
+        $stmt->bind_param(...$params);
+    }
+    $stmt->execute();
+}
+
+function db_execute(mysqli $db, string $sql, array $values = []): mysqli_stmt
+{
+    $stmt = $db->prepare($sql);
+    bind_and_execute($stmt, $values);
+    return $stmt;
+}
+
+function managed_upload_path(?string $path): bool
+{
+    if (!$path) {
+        return false;
+    }
+
+    // Legacy files from older versions are still safe to clean up.
+    if (preg_match('#^uploads/(brand|mitra|testimoni)/[^/]+$#', $path)) {
+        return true;
+    }
+
+    // Only files generated by this admin panel may be deleted from assets/images.
+    return (bool) preg_match(
+        '#^assets/images/(brand|mitra|testimoni)/(brand|mitra|testimoni)-[0-9]{8}-[0-9]{6}-[a-f0-9]{8}\.(jpg|png|webp|gif)$#i',
+        $path
+    );
+}
+
+function upload_image(string $inputName, string $folder, ?string $oldPath = null): ?string
+{
+    if (!isset($_FILES[$inputName]) || $_FILES[$inputName]['error'] === UPLOAD_ERR_NO_FILE) {
+        return $oldPath;
+    }
+
+    $file = $_FILES[$inputName];
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('Upload gagal. Kode error: ' . $file['error']);
+    }
+    if ($file['size'] > 5 * 1024 * 1024) {
+        throw new RuntimeException('Ukuran file maksimal 5 MB.');
+    }
+
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+        'image/gif' => 'gif',
+    ];
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime = finfo_file($finfo, $file['tmp_name']);
+    finfo_close($finfo);
+
+    if (!isset($allowed[$mime])) {
+        throw new RuntimeException('Format gambar harus JPG, PNG, WEBP, atau GIF.');
+    }
+
+    $safeFolder = preg_replace('/[^a-z0-9_-]/i', '', $folder) ?: 'misc';
+    $destinationDir = __DIR__ . '/../assets/images/' . $safeFolder;
+    if (!is_dir($destinationDir) && !mkdir($destinationDir, 0755, true) && !is_dir($destinationDir)) {
+        throw new RuntimeException('Folder gambar tidak dapat dibuat.');
+    }
+
+    $filename = $safeFolder . '-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.' . $allowed[$mime];
+    $destination = $destinationDir . '/' . $filename;
+
+    if (!move_uploaded_file($file['tmp_name'], $destination)) {
+        throw new RuntimeException('Gagal menyimpan gambar ke server.');
+    }
+
+    if (managed_upload_path($oldPath)) {
+        $oldFile = __DIR__ . '/../' . $oldPath;
+        if (is_file($oldFile)) {
+            @unlink($oldFile);
+        }
+    }
+
+    return 'assets/images/' . $safeFolder . '/' . $filename;
+}
+
+function remove_uploaded_file(?string $path): void
+{
+    if (!managed_upload_path($path)) {
+        return;
+    }
+    $file = __DIR__ . '/../' . $path;
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
+function json_lines_to_string(string $value): string
+{
+    $lines = preg_split('/\R/u', $value) ?: [];
+    $lines = array_values(array_filter(array_map('trim', $lines), static fn($v) => $v !== ''));
+    return json_encode($lines, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+
+function json_pairs_to_string(string $value, string $leftKey, string $rightKey): string
+{
+    $items = [];
+    foreach (preg_split('/\R/u', $value) ?: [] as $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+        $parts = array_map('trim', explode('|', $line, 2));
+        $items[] = [
+            $leftKey => $parts[0] ?? '',
+            $rightKey => $parts[1] ?? '',
+        ];
+    }
+    return json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+
+function json_string_to_lines(?string $value): string
+{
+    $decoded = json_decode((string) $value, true);
+    if (!is_array($decoded)) {
+        return '';
+    }
+    return implode("\n", array_map('strval', $decoded));
+}
+
+function json_string_to_pairs(?string $value, string $leftKey, string $rightKey): string
+{
+    $decoded = json_decode((string) $value, true);
+    if (!is_array($decoded)) {
+        return '';
+    }
+    $lines = [];
+    foreach ($decoded as $item) {
+        if (!is_array($item)) {
+            continue;
+        }
+        $lines[] = trim((string) ($item[$leftKey] ?? '')) . ' | ' . trim((string) ($item[$rightKey] ?? ''));
+    }
+    return implode("\n", $lines);
+}

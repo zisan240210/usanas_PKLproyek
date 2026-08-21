@@ -1,0 +1,64 @@
+# =============================================
+# PUSKANAS - Root .htaccess
+# Kompatibel: Apache 2.2 & 2.4, XAMPP, Hostinger
+# =============================================
+
+# Nonaktifkan directory listing di seluruh project
+Options -Indexes
+
+# Karakter set default
+AddDefaultCharset utf-8
+
+# --- Security Headers ---
+<IfModule mod_headers.c>
+    # Cegah clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Cegah MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # XSS Protection (untuk browser lama)
+    Header always set X-XSS-Protection "1; mode=block"
+    # Referrer policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Blokir akses langsung ke file sensitif ---
+<FilesMatch "\.(sql|log|env|ini|sh|bat|bak|orig)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Blokir akses ke file .htaccess itu sendiri dan file dot-file lainnya
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- PHP (jika di XAMPP/Hostinger perlu tweak error) ---
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+# PHP 8.x handler di Hostinger (biasanya sudah otomatis, tapi ini fallback)
+<IfModule mod_php8.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# --- Cache busting untuk entry HTML dan controller marquee ---
+<IfModule mod_headers.c>
+    <FilesMatch "^(index\.html|main-pengumuman-hover-v3\.js)$">
+        Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+</IfModule>

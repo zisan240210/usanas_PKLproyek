@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUSKANAS — Hero Section</title>
+<link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=kurasi-pagination-3">
+<link rel="stylesheet" href="assets/css/brand-orbit.css">
+
+
+
+<link rel="stylesheet" href="assets/css/components.css?v=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="is-index-page">
+  <div class="info-bar" aria-label="Informasi dan pengumuman" id="infoBar" hidden>
+    <div class="info-track" id="infoTrack"></div>
+  </div>
+
+  <!-- Navbar dimuat dari components/navbar.html -->
+  <div id="site-navbar"></div>
+
+  <div class="wrap">
+
+    <div class="hero">
+      <!-- LEFT -->
+      <div>
+        <h1 id="slideTitle" class="hero-fade">Raih Prestasi Melalui <span class="hl">Kompetisi Pendidikan</span> Nasional</h1>
+
+        <div class="indicator" id="indicator">
+          <div class="seg active" data-i="0"></div>
+          <div class="seg" data-i="1"></div>
+          <div class="seg" data-i="2"></div>
+        </div>
+
+        <p class="lede hero-fade" id="slideDesc">Temukan berbagai kompetisi akademik untuk pelajar dan mahasiswa dari seluruh brand dalam ekosistem PUSKANAS.</p>
+
+        <a href="#" class="btn-primary hero-fade" id="slideCta">Lihat Kompetisi</a>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="visual">
+        <div class="photo-slot" id="photoSlot">
+          <img id="photoImg" class="photo-img" alt="Ilustrasi hero PUSKANAS">
+
+          <!-- Gambar untuk panel "Ekosistem Brand": animasi 5 logo brand berputar, menggantikan foto statis khusus di slide ini -->
+          <section class="brand-orbit" id="brandOrbit" aria-labelledby="brandOrbitTitle">
+            <div class="brand-orbit__stage" data-brand-orbit>
+              <div class="brand-orbit__glow" aria-hidden="true"></div>
+              <div class="brand-orbit__ring brand-orbit__ring--outer" aria-hidden="true"></div>
+              <div class="brand-orbit__ring brand-orbit__ring--inner" aria-hidden="true"></div>
+
+              <div class="brand-orbit__hub">
+                <span class="brand-orbit__hub-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" role="img">
+                    <path d="M8 25 32 13l24 12-24 12L8 25Z"/>
+                    <path d="M17 31v12c8 7 22 7 30 0V31"/>
+                    <path d="M54 27v16"/>
+                  </svg>
+                </span>
+                <!-- <h3 id="brandOrbitTitle">Ekosistem<br>PUSKANAS</h3>
+                <p>Satu ekosistem pendidikan</p> -->
+              </div>
+
+              <div class="brand-orbit__item" style="--orbit-delay: 0s;">
+                <div class="brand-orbit__counter-rotation" style="--orbit-delay: 0s;">
+                  <article class="brand-card">
+                    <img src="assets/images/logo/puskanas.webp" alt="Logo PUSKANAS" draggable="false">
+        </article>
+                </div>
+              </div>
+
+              <div class="brand-orbit__item" style="--orbit-delay: -4s;">
+                <div class="brand-orbit__counter-rotation" style="--orbit-delay: -4s;">
+                  <article class="brand-card">
+                    <img src="assets/images/logo/gemanesia.webp" alt="Logo GEMANESIA" draggable="false">
+        </article>
+                </div>
+              </div>
+
+              <div class="brand-orbit__item" style="--orbit-delay: -8s;">
+                <div class="brand-orbit__counter-rotation" style="--orbit-delay: -8s;">
+                  <article class="brand-card">
+                    <img src="assets/images/logo/presmanesia.webp" alt="Logo PRESMANESIA" draggable="false">
+        </article>
+                </div>
+              </div>
+
+              <div class="brand-orbit__item" style="--orbit-delay: -12s;">
+                <div class="brand-orbit__counter-rotation" style="--orbit-delay: -12s;">
+                  <article class="brand-card">
+                    <img src="assets/images/logo/fosnas.webp" alt="Logo FOSNAS" draggable="false">
+        </article>
+                </div>
+              </div>
+
+              <div class="brand-orbit__item" style="--orbit-delay: -16s;">
+                <div class="brand-orbit__counter-rotation" style="--orbit-delay: -16s;">
+                  <article class="brand-card brand-card--porosnas">
+                    <img src="assets/images/logo/porosnas.png" alt="Logo POROSNAS" draggable="false">
+                  </article>
+                </div>
+              </div>
+
+             
+            </div>
+          </section>
+        </div>
+
+        <!-- Gambar akan otomatis berganti tiap panel aktif berubah, membaca dari hero-1.gif, assets/images/hero-2.png, hero-3.png.
+             Selama file belum diunggah ke folder tersebut, kotak placeholder di atas akan tetap tampil sebagai penanda. -->
+
+        <div class="pill-stack" id="pillStack">
+          <button class="pill active" data-i="0">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Kompetisi
+          </button>
+          <button class="pill outline" data-i="1">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><path d="M12 2V6M12 18V22M4.9 4.9L7.8 7.8M16.2 16.2L19.1 19.1M2 12H6M18 12H22M4.9 19.1L7.8 16.2M16.2 7.8L19.1 4.9" stroke-width="2" stroke-linecap="round"/></svg></span>
+            Ekosistem Brand
+          </button>
+          <button class="pill outline" data-i="2">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7V17L12 21L20 17V7L12 3Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Info Peserta
+          </button>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+ 
+  <section class="komp-filter" id="filter-kompetisi">
+    <div class="komp-filter-inner">
+      <h2>Temukan Kompetisi yang Sesuai untukmu</h2>
+      <p>Saring kompetisi berdasarkan brand, jenjang, status, bulan pelaksanaan, dan metode — semua diproses langsung di browser kamu.</p>
+      <section class="download-app">
+        <div class="download-app-inner">
+          <div class="download-copy">
+            <h2>Download the App</h2>
+            <p>Cari dan daftar kompetisi favoritmu ke mana pun kamu pergi. Unduh aplikasi kami di iOS App Store atau Android Play Store.</p>
+            <div class="store-badges">
+
+              <a href="https://play.google.com/store/apps/details?id=com.namlastcorp.newgen_pusk&pcampaignid=web_share" class="store-badge" data-site-link="google_play_url">
+      
+  <svg
+    class="google-play-icon"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      fill="#4285F4"
+      d="M3.61 2.65c-.34.36-.54.92-.54 1.64v15.42c0 .72.2 1.28.55 1.64l.1.08L13 12.15v-.29L3.71 2.57l-.1.08z"
+    />
+    <path
+      fill="#FBBC04"
+      d="M16.2 15.35l-3.2-3.2v-.3l3.21-3.21 3.63 2.06c1.04.59 1.04 1.55 0 2.14l-3.64 2.51z"
+    />
+    <path
+      fill="#EA4335"
+      d="M13 12.15l-9.34 9.28c.35.36 1.02.4 1.86-.07l10.93-6.2-3.45-3.01z"
+    />
+    <path
+      fill="#34A853"
+      d="M13 11.85l3.45-3-10.93-6.2c-.84-.48-1.51-.43-1.86-.07L13 11.85z"
+    />
+  </svg>
+
+  <span>
+    <small>Get it on</small>
+    <strong>Google Play</strong>
+  </span>
+</a>
+
+            </div>
+          </div>
+    
+          <div class="phone-mockup">
+            <!-- TODO: nanti kalau sudah ada gambar HP, ganti div ini jadi:
+                 <img src="nama-file.jpg" alt="Preview aplikasi PUSKANAS di HP" class="phone-image"> -->
+            <div class="phone-image" role="img" aria-label="Preview aplikasi PUSKANAS di HP"><img src="assets/images/gambarhp.png" alt=""></div>
+          </div>
+        </div>
+      </section>
+</div>
+</section>
+
+  <section class="papan-pengumuman" id="papan-pengumuman">
+    <div class="papan-inner">
+      <div class="papan-head">
+        <div>
+          <h2>Papan Informasi dan Pengumuman</h2>
+          <p>Kabar terbaru seputar pendaftaran, jadwal, hasil, dan informasi teknis dari seluruh brand kompetisi.</p>
+        </div>
+        <div class="papan-nav">
+          <button type="button" class="papan-nav-btn" id="papanPrev" aria-label="Pengumuman sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="papan-nav-btn" id="papanNext" aria-label="Pengumuman berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="papan-marquee">
+        <div class="papan-track" id="papanTrack">
+          <article class="papan-card">
+            <span class="papan-badge is-penting">Penting</span>
+            <time class="papan-date" datetime="2026-08-05">5 Agustus 2026</time>
+            <h3>Perubahan Jadwal Pelaksanaan OSN 2026</h3>
+            <p class="papan-ringkasan">Pelaksanaan OSN 2026 diundur menjadi 22 September 2026 mengikuti penyesuaian kalender akademik nasional.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=osn-2026-jadwal" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <article class="papan-card">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-28">28 Juli 2026</time>
+            <h3>Pendaftaran Festival Debat Bahasa Nasional Dibuka</h3>
+            <p class="papan-ringkasan">Pendaftaran FDBN 2026 resmi dibuka untuk jenjang mahasiswa, dapat diakses melalui aplikasi maupun situs resmi.</p>
+            <span class="papan-brand">PRESMANESIA</span>
+            <a href="halaman/pengumuman.html?id=fdbn-pendaftaran" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <article class="papan-card">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-20">20 Juli 2026</time>
+            <h3>Pengumuman Hasil Kurasi Karya Tulis Ilmiah FOSNAS</h3>
+            <p class="papan-ringkasan">Daftar peserta yang lolos tahap kurasi KTI FOSNAS dapat dicek melalui akun pendaftaran masing-masing.</p>
+            <span class="papan-brand">FOSNAS</span>
+            <a href="halaman/pengumuman.html?id=kti-fosnas-hasil" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <article class="papan-card">
+            <span class="papan-badge is-pengingat">Pengingat</span>
+            <time class="papan-date" datetime="2026-08-01">1 Agustus 2026</time>
+            <h3>Batas Akhir Unggah Berkas Sertifikat GKCP</h3>
+            <p class="papan-ringkasan">Peserta yang belum mengunggah berkas untuk penerbitan sertifikat diimbau menyelesaikannya sebelum tenggat.</p>
+            <span class="papan-brand">GEMANESIA</span>
+            <a href="halaman/pengumuman.html?id=gkcp-sertifikat" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <article class="papan-card">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-15">15 Juli 2026</time>
+            <h3>Pemeliharaan Sistem Aplikasi PUSKANAS</h3>
+            <p class="papan-ringkasan">Aplikasi akan mengalami pemeliharaan terjadwal sehingga pendaftaran dan pengiriman berkas bisa terganggu sementara.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=puskanas-pemeliharaan" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <article class="papan-card is-tuntas">
+            <span class="papan-badge is-selesai">Selesai</span>
+            <time class="papan-date" datetime="2026-06-30">30 Juni 2026</time>
+            <h3>Pengiriman Piala dan Sertifikat PPSC 2026 Selesai</h3>
+            <p class="papan-ringkasan">Seluruh piala dan sertifikat pemenang Puskanas Physics and Science Challenge telah dikirimkan ke alamat pemenang.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=ppsc-2026-selesai" class="komp-cta-secondary">Baca Detail</a>
+        </article>
+
+          <!-- duplikat untuk loop marquee tanpa jeda; disembunyikan dari pembaca layar & keyboard -->
+          <article class="papan-card" aria-hidden="true">
+            <span class="papan-badge is-penting">Penting</span>
+            <time class="papan-date" datetime="2026-08-05">5 Agustus 2026</time>
+            <h3>Perubahan Jadwal Pelaksanaan OSN 2026</h3>
+            <p class="papan-ringkasan">Pelaksanaan OSN 2026 diundur menjadi 22 September 2026 mengikuti penyesuaian kalender akademik nasional.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=osn-2026-jadwal" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+
+          <article class="papan-card" aria-hidden="true">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-28">28 Juli 2026</time>
+            <h3>Pendaftaran Festival Debat Bahasa Nasional Dibuka</h3>
+            <p class="papan-ringkasan">Pendaftaran FDBN 2026 resmi dibuka untuk jenjang mahasiswa, dapat diakses melalui aplikasi maupun situs resmi.</p>
+            <span class="papan-brand">PRESMANESIA</span>
+            <a href="halaman/pengumuman.html?id=fdbn-pendaftaran" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+
+          <article class="papan-card" aria-hidden="true">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-20">20 Juli 2026</time>
+            <h3>Pengumuman Hasil Kurasi Karya Tulis Ilmiah FOSNAS</h3>
+            <p class="papan-ringkasan">Daftar peserta yang lolos tahap kurasi KTI FOSNAS dapat dicek melalui akun pendaftaran masing-masing.</p>
+            <span class="papan-brand">FOSNAS</span>
+            <a href="halaman/pengumuman.html?id=kti-fosnas-hasil" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+
+          <article class="papan-card" aria-hidden="true">
+            <span class="papan-badge is-pengingat">Pengingat</span>
+            <time class="papan-date" datetime="2026-08-01">1 Agustus 2026</time>
+            <h3>Batas Akhir Unggah Berkas Sertifikat GKCP</h3>
+            <p class="papan-ringkasan">Peserta yang belum mengunggah berkas untuk penerbitan sertifikat diimbau menyelesaikannya sebelum tenggat.</p>
+            <span class="papan-brand">GEMANESIA</span>
+            <a href="halaman/pengumuman.html?id=gkcp-sertifikat" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+
+          <article class="papan-card" aria-hidden="true">
+            <span class="papan-badge is-informasi">Informasi</span>
+            <time class="papan-date" datetime="2026-07-15">15 Juli 2026</time>
+            <h3>Pemeliharaan Sistem Aplikasi PUSKANAS</h3>
+            <p class="papan-ringkasan">Aplikasi akan mengalami pemeliharaan terjadwal sehingga pendaftaran dan pengiriman berkas bisa terganggu sementara.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=puskanas-pemeliharaan" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+
+          <article class="papan-card is-tuntas" aria-hidden="true">
+            <span class="papan-badge is-selesai">Selesai</span>
+            <time class="papan-date" datetime="2026-06-30">30 Juni 2026</time>
+            <h3>Pengiriman Piala dan Sertifikat PPSC 2026 Selesai</h3>
+            <p class="papan-ringkasan">Seluruh piala dan sertifikat pemenang Puskanas Physics and Science Challenge telah dikirimkan ke alamat pemenang.</p>
+            <span class="papan-brand">PUSKANAS</span>
+            <a href="halaman/pengumuman.html?id=ppsc-2026-selesai" class="komp-cta-secondary" tabindex="-1">Baca Detail</a>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="akses-cepat" id="akses-cepat">
+    <div class="akses-cepat-inner">
+      <div class="akses-cepat-head">
+        <h2>Akses Cepat Peserta</h2>
+        <p>Bagian ini membantu peserta menuju informasi yang paling sering dicari.</p>
+      </div>
+
+      <nav class="akses-grid" aria-label="Menu akses cepat">
+        <a href="halaman/panduan.html#akun" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" stroke-width="2"/><path d="M4 21C4 17 7.5 14 12 14C16.5 14 20 17 20 21" stroke-width="2"/><path d="M19 8H23M21 6V10" stroke-width="2"/></svg></span>
+          Cara membuat akun
+        </a>
+        <a href="halaman/panduan.html#daftar" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4H15L19 8V20H5V4Z" stroke-width="2"/><path d="M15 4V8H19" stroke-width="2"/><path d="M9 13H15M9 16.5H15" stroke-width="2"/></svg></span>
+          Cara mendaftar event
+        </a>
+        <a href="#filter-kompetisi" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" stroke-width="2"/><path d="M3 9H21" stroke-width="2"/><path d="M8 3V6M16 3V6" stroke-width="2"/></svg></span>
+          Jadwal kompetisi
+        </a>
+        <a href="#papan-pengumuman" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V14C3 15 4 16 5 16H6L10 21H12L10 16H16L21 20V4L16 8H10H6C5 8 3 9 3 10Z" stroke-width="2"/></svg></span>
+          Pengumuman hasil
+        </a>
+        <a href="#kurasi" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L20 5V11C20 16 16.5 20.5 12 22C7.5 20.5 4 16 4 11V5L12 2Z" stroke-width="2"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg></span>
+          Informasi kurasi
+        </a>
+        <a href="halaman/faq.html" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-width="2"/><path d="M9.5 9C9.5 7.5 10.5 6.5 12 6.5C13.5 6.5 14.5 7.5 14.5 9C14.5 10.5 12 10.5 12 13" stroke-width="2"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          FAQ
+        </a>
+        <a href="halaman/panduan.html#admin" class="akses-item">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5H20V16H9L5 20V16H4V5Z" stroke-width="2"/><path d="M8 9H16M8 12.5H13" stroke-width="2"/></svg></span>
+          Hubungi admin
+        </a>
+        <a href="https://app.puskanas.id/" class="akses-item" data-site-link="app_url" target="_blank" rel="noopener">
+          <span class="akses-ic"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke-width="2"/><path d="M9 12H16M16 12L13 9M16 12L13 15" stroke-width="2"/></svg></span>
+          Masuk ke aplikasi
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="ekosistem-brand" id="ekosistem-brand" aria-labelledby="ekosistemTitle">
+    <div class="ekosistem-inner">
+      <div class="ekosistem-panel">
+        <div class="ekosistem-intro">
+          <span class="ekosistem-eyebrow">Ekosistem multibrand</span>
+          <h2 id="ekosistemTitle">Satu Ekosistem, Beragam Ruang untuk Berprestasi</h2>
+          <p>Setiap brand memiliki fokus, karakter, dan jenjang kompetisi yang berbeda, tetapi tetap terhubung dalam satu standar layanan PUSKANAS.</p>
+
+          <div class="ekosistem-summary" aria-label="Lima brand dalam ekosistem PUSKANAS">
+            <strong>5</strong>
+            <span>brand pendidikan dengan fokus kompetisi yang saling melengkapi</span>
+          </div>
+
+          <a class="ekosistem-all-link" href="#filter-kompetisi">
+            Jelajahi semua kompetisi
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h11M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="ekosistem-content">
+          <div class="ekosistem-grid" id="ekosistemGrid" aria-label="Daftar brand dalam ekosistem PUSKANAS">
+            <!-- Kartu brand dirender otomatis oleh ekosistem-brand.js dari data-brand.js -->
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimoni-section" id="testimoni">
+    <div class="testimoni-bg" id="testimoniBg" aria-hidden="true"></div>
+    <div class="testimoni-inner">
+      <div class="testimoni-head">
+        <h2>Pengalaman Peserta dan Sekolah</h2>
+        <p>Cerita langsung dari peserta, orang tua, guru, sekolah, mitra, dan alumni yang mengikuti kompetisi di ekosistem PUSKANAS.</p>
+      </div>
+
+      <div class="testimoni-filter" id="testimoniFilter" role="group" aria-label="Saring testimoni berdasarkan sumber">
+        <button type="button" class="testimoni-chip is-active" data-sumber="semua">Semua</button>
+        <button type="button" class="testimoni-chip" data-sumber="peserta">Peserta</button>
+        <button type="button" class="testimoni-chip" data-sumber="orangtua">Orang Tua</button>
+        <button type="button" class="testimoni-chip" data-sumber="guru">Guru</button>
+        <button type="button" class="testimoni-chip" data-sumber="sekolah">Sekolah</button>
+        <button type="button" class="testimoni-chip" data-sumber="mitra">Mitra</button>
+        <button type="button" class="testimoni-chip" data-sumber="alumni">Alumni</button>
+      </div>
+
+      <div class="testimoni-grid" id="testimoniGrid"></div>
+      <p class="testimoni-empty" id="testimoniEmpty" hidden>Belum ada testimoni untuk kategori ini.</p>
+    </div>
+  </section>
+
+  <section class="alasan-section" id="alasan" aria-labelledby="alasanTitle">
+    <div class="alasan-inner">
+      <div class="alasan-panel">
+        <div class="alasan-intro">
+          <span class="alasan-eyebrow">Mengapa memilih PUSKANAS</span>
+          <h2 id="alasanTitle">Mengapa Mengikuti Kompetisi di Ekosistem PUSKANAS?</h2>
+          <p>Ekosistem kompetisi pendidikan yang menghubungkan akses, pilihan bidang, teknologi, dan layanan peserta dalam satu tempat.</p>
+
+          <div class="alasan-summary" aria-label="Delapan alasan memilih ekosistem PUSKANAS">
+            <strong>8</strong>
+            <span>alasan untuk bertumbuh dan berprestasi bersama</span>
+          </div>
+        </div>
+
+        <div class="alasan-content">
+          <div class="alasan-grid" id="alasanGrid">
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">1</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+                  <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+                </svg>
+              </span>
+              <h3>Berpengalaman menyelenggarakan kompetisi</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">2</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3 12h18M12 3c2.3 2.5 3.5 5.5 3.5 9S14.3 18.5 12 21M12 3C9.7 5.5 8.5 8.5 8.5 12S9.7 18.5 12 21"/>
+                </svg>
+              </span>
+              <h3>Dapat diakses secara nasional</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">3</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21V5.5Z"/>
+                </svg>
+              </span>
+              <h3>Memiliki berbagai bidang akademik</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">4</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 20V10M12 20V4M19 20v-7"/>
+                  <path d="M3 20h18"/>
+                </svg>
+              </span>
+              <h3>Tersedia untuk beberapa jenjang</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">5</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="13" rx="2"/>
+                  <path d="M8 21h8M12 17v4M7 9l3 3 3-4 4 3"/>
+                </svg>
+              </span>
+              <h3>Menggunakan sistem kompetisi berbasis teknologi</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">6</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 11v5M12 8h.01"/>
+                </svg>
+              </span>
+              <h3>Memiliki pusat informasi resmi</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">7</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 13a8 8 0 0 1 16 0"/>
+                  <path d="M4 13v4a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2ZM20 13v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2ZM16 19c0 1.1-.9 2-2 2h-2"/>
+                </svg>
+              </span>
+              <h3>Memiliki layanan bantuan peserta</h3>
+            </article>
+
+            <article class="alasan-card">
+              <span class="alasan-number" aria-hidden="true">8</span>
+              <span class="alasan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="2"/>
+                  <rect x="14" y="3" width="7" height="7" rx="2"/>
+                  <rect x="3" y="14" width="7" height="7" rx="2"/>
+                  <rect x="14" y="14" width="7" height="7" rx="2"/>
+                </svg>
+              </span>
+              <h3>Memiliki ekosistem multibrand</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kurasi-section kurasi-v4" id="kurasi" aria-labelledby="kurasiTitle">
+    <div class="kurasi-v4__inner">
+      <div class="kurasi-v4__panel">
+        <div class="kurasi-v4__intro">
+          <span class="kurasi-eyebrow">Transparansi &amp; Kepercayaan Publik</span>
+          <h2 id="kurasiTitle">Kurasi Ajang Kompetisi</h2>
+          <p><strong>Kurasi ajang</strong> adalah proses verifikasi dan penilaian kelayakan sebuah event oleh instansi/lembaga terkait sebelum event dinyatakan resmi terkurasi.</p>
+
+          <aside class="kurasi-v4__disclaimer">
+            <span class="kurasi-v4__disclaimer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 20 5v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3Z"/>
+                <path d="M12 8v5M12 16h.01"/>
+              </svg>
+            </span>
+            <p><strong>Penting:</strong>Lihat <a href="halaman/faq.html">FAQ kategori Kurasi</a> untuk pertanyaan lainnya.</p>
+          </aside>
+        </div>
+
+        <div class="kurasi-v4__content">
+          <div class="kurasi-v4__content-head" aria-hidden="true">
+            <span>Informasi Kompetisi</span>
+            <span>Status</span>
+          </div>
+          <div class="kurasi-events" id="kurasiEvents"></div>
+
+          <div class="kurasi-v4__footer-bar">
+            <a href="https://simt.kemendikdasmen.go.id/kurasi/advanced-search" class="kurasi-v4__check-btn" data-site-link="curation_check_url" target="_blank" rel="noopener">
+              Cek Kurasi Langsung
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <nav class="kurasi-pagination" id="kurasiPagination" aria-label="Navigasi halaman data kurasi" hidden></nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kolaborasi-section" id="kolaborasi">
+    <div class="kolaborasi-inner">
+      <h2>Bertumbuh melalui kolaborasi</h2>
+      <p>Bersama PT KAR, kami membuka jalan baru untuk pertumbuhan melalui ekosistem yang saling menguntungkan dan inovasi berkelanjutan.</p>
+    </div>
+
+    <div class="mitra-marquee" aria-label="Mitra kolaborasi PUSKANAS">
+      <div class="mitra-track" id="mitraTrack">
+        <span class="mitra-logo"><img src="assets/images/mitra/J&T_Express_logo.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-alyone-daily.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-alyone-shop.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-busana-aksara.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-daffa-kreatif.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-pt-multi-karya.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/Logo_JNE.png" alt=""></span>
+        <!-- duplikat buat efek loop tak berujung -->
+        <span class="mitra-logo"><img src="assets/images/mitra/J&T_Express_logo.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-alyone-daily.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-alyone-shop.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-busana-aksara.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-daffa-kreatif.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/logo-pt-multi-karya.webp" alt=""></span>
+        <span class="mitra-logo"><img src="assets/images/mitra/Logo_JNE.png" alt=""></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Penutup -->
+<section class="closing-cta" aria-labelledby="closing-cta-title">
+  <div class="closing-cta__container">
+    <div class="closing-cta__content">
+      <p class="closing-cta__label">SIAP MELANGKAH LEBIH JAUH?</p>
+
+      <h2 class="closing-cta__title" id="closing-cta-title">
+        Siap Mengikuti Kompetisi dan
+        <span>Mengembangkan Prestasi?</span>
+      </h2>
+    </div>
+
+    <div class="closing-cta__actions">
+      <a
+        class="closing-cta__button"
+        href="https://app.puskanas.id/#reg"
+        data-site-link="registration_url"
+        aria-label="Masuk ke Aplikasi PUSKANAS"
+      >
+        <span>Masuk ke Aplikasi</span>
+        <span class="closing-cta__arrow" aria-hidden="true">↗</span>
+      </a>
+    
+      <a
+        class="closing-cta__button"
+        href="https://wa.me/6281225000794"
+        data-site-link="whatsapp_url"
+        aria-label="Hubungi Admin PUSKANAS"
+      >
+        <span>Hubungi Admin</span>
+        <span class="closing-cta__arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+</section>
+
+  <!-- Footer dimuat dari components/footer.html -->
+  <div id="site-footer"></div>
+
+  <!-- Dock navigasi (urutan mengikuti urutan section halaman dari atas ke bawah) -->
+  <div class="dock-wrap">
+    <nav class="dock" id="dock">
+      <div class="dock-item" data-target="#filter-kompetisi">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21H16M12 17V21M7 4H17V9C17 12 15 14 12 14C9 14 7 12 7 9V4Z" stroke-width="2"/>
+              <path d="M5 4H7V8C7 9 6 10 5 10C4 10 3 9 3 8V6C3 5 4 4 5 4Z" stroke-width="2"/>
+              <path d="M19 4H17V8C17 9 18 10 19 10C20 10 21 9 21 8V6C21 5 20 4 19 4Z" stroke-width="2"/>
+            </svg>
+            <span class="dock-label">Kompetisi</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#papan-pengumuman">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10V14C3 15 4 16 5 16H6L10 21H12L10 16H16L21 20V4L16 8H10H6C5 8 3 9 3 10Z" stroke-width="2"/>
+            </svg>
+            <span class="dock-label">Pengumuman</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#akses-cepat">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" stroke-width="2"/>
+              <path d="M9.5 9C9.5 7.5 10.5 6.5 12 6.5C13.5 6.5 14.5 7.5 14.5 9C14.5 10.5 12 10.5 12 13" stroke-width="2"/>
+              <circle cx="12" cy="16.5" r="1" fill="#525252" stroke="none"/>
+            </svg>
+            <span class="dock-label">Bantuan</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#ekosistem-brand">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" stroke-width="2"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5" stroke-width="2"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5" stroke-width="2"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5" stroke-width="2"/>
+            </svg>
+            <span class="dock-label">Brand Kami</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#testimoni">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5C3 3.9 3.9 3 5 3H19C20.1 3 21 3.9 21 5V13C21 14.1 20.1 15 19 15H8L4 19V5Z" stroke-width="2"/>
+            </svg>
+            <span class="dock-label">Testimoni</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#alasan">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" stroke-width="2"/>
+              <path d="M12 11V16" stroke-width="2"/>
+              <circle cx="12" cy="8" r="1" fill="#525252" stroke="none"/>
+            </svg>
+            <span class="dock-label">Tentang</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#kurasi">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L20 5V11C20 16 16.5 20.5 12 22C7.5 20.5 4 16 4 11V5L12 2Z" stroke-width="2"/>
+              <path d="M9 12L11 14L15 10" stroke-width="2"/>
+            </svg>
+            <span class="dock-label">Kurasi</span>
+        </span>
+      </div>
+      <div class="dock-item" data-target="#kolaborasi">
+        <span class="dock-face">
+            <span class="dock-glow"></span>
+            <i class="fa-regular fa-handshake"></i>
+            <span class="dock-label">Kolaborasi</span>
+        </span>
+      </div>
+    </nav>
+  </div>
+
+<!-- Data publik berasal dari MySQL melalui API internal. -->
+<script src="api/data.php?type=infobar"></script>
+<script src="api/data.php?type=kompetisi"></script>
+<script src="api/data.php?type=pengumuman"></script>
+<script src="api/data.php?type=testimoni"></script>
+<script src="api/data.php?type=brand"></script>
+<script src="api/data.php?type=kurasi"></script>
+<script src="api/data.php?type=alasan"></script>
+<script src="api/data.php?type=mitra"></script>
+<script src="api/data.php?type=settings"></script>
+<script src="assets/js/database-content.js"></script>
+<script src="data/testimoni.js"></script>
+<script src="data/infobar.js"></script>
+<script src="data/ekosistem-brand.js"></script>
+<script src="assets/js/brand-orbit.js"></script>
+<script src="data/kurasi-events.js?v=kurasi-pagination-1"></script>
+<script src="data/alasan.js"></script>
+<script src="assets/js/settings-bind.js"></script>
+<script src="main-pengumuman-hover-v3.js?v=20260813-1134"></script>
+<script src="assets/js/components.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pengumuman — PUSKANAS</title>
+<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../assets/css/components.css?v=1">
+</head>
+  <body>
+    <!-- Navbar dimuat dari components/navbar.html -->
+  <div id="site-navbar"></div>
+
+    <div class="wrap">
+      <div class="pengumuman-notfound" id="notFound" hidden>
+        <h1>Pengumuman Tidak Ditemukan</h1>
+        <p>
+          Pengumuman yang kamu cari mungkin sudah dihapus atau tautannya keliru.
+        </p>
+        <a href="../index.html#papan-pengumuman" class="btn-primary"
+          >Kembali ke Papan Pengumuman</a
+        >
+      </div>
+
+      <article class="pengumuman-detail" id="detailContent" hidden>
+        <a href="../index.html#papan-pengumuman" class="pengumuman-back"
+          >&larr; Kembali ke Papan Pengumuman</a
+        >
+
+        <div class="pengumuman-meta">
+          <span id="badge" class="papan-badge"></span>
+          <time id="tanggal"></time>
+        </div>
+
+        <h1 id="judul"></h1>
+
+        <div class="pengumuman-brand-row">
+          <span id="brandInisial" class="pengumuman-brand-badge"></span>
+          <div>
+            <div id="brand" class="pengumuman-brand-name"></div>
+            <div class="pengumuman-brand-label">Penyelenggara</div>
+          </div>
+        </div>
+
+        <p id="isi" class="pengumuman-isi"></p>
+      </article>
+    </div>
+
+    <!-- Footer dimuat dari components/footer.html -->
+  <div id="site-footer"></div>
+
+    <script src="../api/data.php?type=pengumuman"></script>
+    <script src="../data/pengumuman.js"></script>
+  <script src="../api/data.php?type=settings"></script>
+<script src="../assets/js/settings-bind.js"></script>
+<script src="../assets/js/components.js?v=2" defer></script>
+</body>
+</html>

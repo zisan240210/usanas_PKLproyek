@@ -1,0 +1,32 @@
+FIX HOSTING PUSKANAS
+====================
+
+1) LOGIN ADMIN
+- session diberi nama khusus PUSKANAS_ADMIN
+- cookie session selalu path /
+- halaman admin/login diberi no-cache
+- session_write_close() dipanggil sebelum redirect dashboard
+- get_result() diganti helper portable agar tidak bergantung mysqlnd
+
+2) HOVER PENGUMUMAN
+- index sekarang memanggil main-pengumuman-hover-v3.js
+- setiap animation frame mengecek .papan-card:hover
+- selama cursor benar-benar ada di card, offset marquee tidak bertambah
+- tidak bergantung pada click/mouseover/mouseout
+
+FILE PENTING UNTUK HOSTING
+--------------------------
+admin/auth.php
+admin/login.php
+admin/.htaccess
+main-pengumuman-hover-v3.js
+index.html
+.htaccess
+
+SETELAH UPLOAD
+--------------
+1. Replace file di atas.
+2. Purge cache hosting/CDN.
+3. Hapus cookie domain atau pakai Incognito untuk login pertama.
+4. Login kembali ke /admin/.
+5. Untuk pengumuman, arahkan cursor ke card tanpa klik. Harus berhenti.
